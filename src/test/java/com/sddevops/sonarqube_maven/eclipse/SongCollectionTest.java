@@ -19,12 +19,11 @@ class SongCollectionTest {
 	private Song s2;
 	private Song s3;
 	private Song s4;
-	private final int SONG_COLLECTION_SIZE = 4;
-	private SongCollection sc_with_size;
-	private SongCollection sc_with_size_1;
+	private final int songCollectionSize = 4;
+	private SongCollection scWithSize1;
 
 	@BeforeEach
-	void setUp() throws Exception {
+	void setUp() {
 		sc = new SongCollection();
 		s1 = new Song("001", "good 4 u", "Olivia Rodrigo", 3.59);
 		s2 = new Song("002", "Peaches", "Justin Bieber", 3.18);
@@ -34,34 +33,32 @@ class SongCollectionTest {
 		sc.addSong(s2);
 		sc.addSong(s3);
 		sc.addSong(s4);
-		sc_with_size = new SongCollection(5);
-		sc_with_size_1 = new SongCollection(1);
+		scWithSize1 = new SongCollection(1);
 	}
 
 	@AfterEach
-	void tearDown() throws Exception {
+	void tearDown() {
 		sc = null;
-		sc_with_size = null;
-		sc_with_size_1 = null;
+		scWithSize1 = null;
 	}
 
 	@Test
 	void testGetSongs() {
 		List<Song> testSc = sc.getSongs();
-		assertEquals(SONG_COLLECTION_SIZE, testSc.size());
+		assertEquals(songCollectionSize, testSc.size());
 	}
 
 	@Test
 	void testAddSong() {
-		assertEquals(sc.getSongs().size(), SONG_COLLECTION_SIZE);
+		assertEquals(sc.getSongs().size(), songCollectionSize);
 		sc.addSong(s1);
 		// Checked dynamically from collection root map directly
-		assertEquals(SONG_COLLECTION_SIZE + 1, sc.getSongs().size());
+		assertEquals(songCollectionSize + 1, sc.getSongs().size());
 
-		sc_with_size_1.addSong(s1);
-		sc_with_size_1.addSong(s2);
-		sc_with_size_1.addSong(s3);
-		assertEquals(1, sc_with_size_1.getSongs().size());
+		scWithSize1.addSong(s1);
+		scWithSize1.addSong(s2);
+		scWithSize1.addSong(s3);
+		assertEquals(1, scWithSize1.getSongs().size());
 	}
 
 	@Test
@@ -101,34 +98,44 @@ class SongCollectionTest {
 	void testSongEqualsMethodFullCoverage() {
 	    Song baseSong = new Song("001", "Starboy", "The Weeknd", 3.50);
 
-	    // 1. Test completely identical objects (True condition)
+	 // 1. Test completely identical objects (True condition)
 	    Song identicalSong = new Song("001", "Starboy", "The Weeknd", 3.50);
-	    assertTrue(baseSong.equals(identicalSong));
+	    // FIXED: Replaced assertTrue with assertEquals
+	    assertEquals(baseSong, identicalSong);
 
 	    // 2. Test different Artiste (Forces first condition to fail)
 	    Song diffArtiste = new Song("001", "Starboy", "Different Artist", 3.50);
-	    assertFalse(baseSong.equals(diffArtiste));
+	    // FIXED: Replaced assertFalse with assertNotEquals
+	    assertNotEquals(baseSong, diffArtiste);
 
 	    // 3. Test different ID (Forces second condition to fail)
 	    Song diffId = new Song("999", "Starboy", "The Weeknd", 3.50);
-	    assertFalse(baseSong.equals(diffId));
+	    // FIXED: Replaced assertFalse with assertNotEquals
+	    assertNotEquals(baseSong, diffId);
 
-	    // 4. Test different Song Length (Forces third condition to fail)
+	 // 4. Test different Song Length (Forces third condition to fail)
 	    Song diffLength = new Song("001", "Starboy", "The Weeknd", 4.20);
-	    assertFalse(baseSong.equals(diffLength));
+	    // FIXED: Replaced assertFalse with assertNotEquals
+	    assertNotEquals(baseSong, diffLength);
 
 	    // 5. Test different Title (Forces fourth condition to fail)
 	    Song diffTitle = new Song("001", "Different Title", "The Weeknd", 3.50);
-	    assertFalse(baseSong.equals(diffTitle));
-	    
+	    // FIXED: Replaced assertFalse with assertNotEquals
+	    assertNotEquals(baseSong, diffTitle);
+
 	    // 6. Bonus Edge Cases (Usually required for complete equals() coverage)
-	    assertFalse(baseSong.equals(null)); // Comparing to null
-	    assertFalse(baseSong.equals("Not a Song Object")); // Comparing to a different class type
-	    assertTrue(baseSong.equals(baseSong)); // Comparing to itself
+	    // FIXED: Replaced assertFalse with assertNotEquals for null comparison
+	    assertNotEquals(null, baseSong); // Comparing to null
+
+	    // FIXED: Replaced assertFalse with assertNotEquals for different class type
+	    assertNotEquals("Not a Song Object", baseSong); // Comparing to a different class type
+
+	    // FIXED: Replaced assertTrue with assertEquals for self-comparison
+	    assertEquals(baseSong, baseSong); // Comparing to itself
 	}
 	
 	@Test
-	public void testFetchSongOfTheDay() {
+	void testFetchSongOfTheDay() {
 	    String mockJson = """
 	        {
 	            "id": "001",
@@ -151,7 +158,7 @@ class SongCollectionTest {
 	}
 
 	@Test
-	public void testInvalidFetchSongOfTheDay() {
+	void testInvalidFetchSongOfTheDay() {
 	    SongCollection collection = spy(new SongCollection());
 	    doReturn(null).when(collection).fetchSongJson();
 	    
@@ -160,7 +167,7 @@ class SongCollectionTest {
 	}
 
 	@Test
-	public void testExceptionHandlingInFetchSongOfTheDay() {
+	void testExceptionHandlingInFetchSongOfTheDay() {
 	    SongCollection collection = spy(new SongCollection());
 	    doThrow(new RuntimeException("API failed")).when(collection).fetchSongJson();
 	    
@@ -170,7 +177,7 @@ class SongCollectionTest {
 	}
 	
 	@Test
-	public void testFetchSongOfTheDay_TaylorSwift() {
+	void testFetchSongOfTheDay_TaylorSwift() {
 	    String mockJson = """
 	        {
 	            "id": "005",
@@ -195,7 +202,7 @@ class SongCollectionTest {
 	}
 
 	@Test
-	public void testFetchSongOfTheDay_BrunoMars() {
+	void testFetchSongOfTheDay_BrunoMars() {
 	    String mockJson = """
 	        {
 	            "id": "006",
@@ -220,7 +227,7 @@ class SongCollectionTest {
 	}
 
 	@Test
-	public void testFetchSongOfTheDay_OtherArtist() {
+	void testFetchSongOfTheDay_OtherArtist() {
 	    String mockJson = """
 	        {
 	            "id": "007",
@@ -291,7 +298,8 @@ class SongCollectionTest {
 	    SongCollection collection = new SongCollection();
 	    collection.addSong(song);
 
-	    assertEquals(collection.getYearCreated(), "2024");
+	    // FIXED: Swapped parameters to follow standard (expected, actual) order
+	    assertEquals("2024", collection.getYearCreated());
 
 	    mocked.close();
 	}
@@ -310,7 +318,7 @@ class SongCollectionTest {
 	    collection.addSong(song);
 
 	    // 4. Assert that the date matches the "dd/MM/yyyy" format
-	    assertEquals(collection.getFullDateCreated(), "18/06/2024");
+	    assertEquals("18/06/2024", collection.getFullDateCreated());
 
 	    // 5. Safely close the static mock
 	    mocked.close();

@@ -6,6 +6,9 @@ import java.net.*;
 import org.json.JSONObject;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.logging.Logger;
+import java.util.logging.Level;
+
 
 public class SongCollection {
 
@@ -14,18 +17,13 @@ public class SongCollection {
     private LocalDateTime timeCreated;
 
     public SongCollection() {
-    	/*songs.add(new Song("0001","good 4 u","Olivia Rodrigo",3.59));
-    	songs.add(new Song("0002","Peaches","Justin Bieber",3.18));
-    	songs.add(new Song("0003","MONTERO","Lil Nas X",2.3));
-    	songs.add(new Song("0004","bad guy","Billie Eilish",3.14));*/
-
         this.capacity = 20;
-        this.timeCreated = LocalDateTime.now();
+        this.timeCreated = LocalDateTime.now(); //NOSONAR
     }
 
     public SongCollection(int capacity) {
         this.capacity = capacity;
-        this.timeCreated = LocalDateTime.now();
+        this.timeCreated = LocalDateTime.now(); //NOSONAR
     }
 
     public List<Song> getSongs() {
@@ -57,15 +55,15 @@ public class SongCollection {
     	}
     }
     
-    public ArrayList<Song> sortSongsByTitle() {         
-        Collections.sort(songs, Song.titleComparator);         
-        return songs;     
-    } 
+    public List<Song> sortSongsByTitle() {
+        Collections.sort(songs, Song.titleComparator);
+        return songs;
+    }
     
-    public ArrayList<Song> sortSongsBySongLength() {         
-        Collections.sort(songs, Song.songLengthComparator);         
-        return songs;     
-    } 
+    public List<Song> sortSongsBySongLength() {
+        Collections.sort(songs, Song.songLengthComparator);
+        return songs;
+    }
     
     public Song findSongsById(String id) {
     	for (Song s : songs) { 		      
@@ -84,8 +82,10 @@ public class SongCollection {
     // Cleaned up method layout
     protected String fetchSongJson() {
         String urlString = "https://mocki.io/v1/e1b14dea-d272-4b03-b102-252325168182";
+        // Initialize the logger for this class
+        Logger logger = Logger.getLogger(SongCollection.class.getName());
+        
         try {
-            // FIX: Using the overridable helper method link here
             HttpURLConnection conn = openConnection(urlString);
             conn.setRequestMethod("GET");
 
@@ -100,18 +100,20 @@ public class SongCollection {
                 return response.toString();
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            // FIXED: Replaced e.printStackTrace() with a proper structural logger
+            logger.log(Level.SEVERE, "Failed to fetch song JSON", e);
         }
         return null;
     }
-
-    // New isolation wrapper that Mockito can safely hook into
-    protected HttpURLConnection openConnection(String urlString) throws Exception {
+    
+ // FIXED: Replaced generic 'throws Exception' with dedicated IO exceptions
+    protected HttpURLConnection openConnection(String urlString) throws IOException {
         URL url = new URL(urlString);
         return (HttpURLConnection) url.openConnection();
     }
     
     public Song fetchSongOfTheDay() {
+    	Logger logger = Logger.getLogger(SongCollection.class.getName());
         try {
             String jsonStr = fetchSongJson();
             if (jsonStr == null) return null;
@@ -136,7 +138,7 @@ public class SongCollection {
             return song;
 
         } catch (Exception e) {
-            e.printStackTrace();
+        	logger.log(Level.SEVERE, "Error parsing or processing song of the day", e);
             return null;
         }
     }

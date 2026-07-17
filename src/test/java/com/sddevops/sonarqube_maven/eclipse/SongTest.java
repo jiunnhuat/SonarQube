@@ -13,12 +13,12 @@ class SongTest {
 
 
 	@BeforeEach
-	void setUp() throws Exception {
+	void setUp() {
 		song = new Song("111", "Love Story", "Taylor Swift", 5.55);
 	}
 
 	@AfterEach
-	void tearDown() throws Exception {
+	void tearDown() {
 		song=null;
 		song2=null;
 		song3=null;
@@ -46,45 +46,45 @@ class SongTest {
 	@Test
 	void testSong() {
 		song2 = new Song("222", "Addicted", "Simple Plan", 5.55);
-		assertEquals(song2.getArtiste(),"Simple Plan");
+		assertEquals("Simple Plan", song2.getArtiste());
 	}
 
 	@Test
 	void testGetId() {
-		assertEquals(song.getId(),"111");
+		assertEquals("111", song.getId());
 	}
 
 	@Test
 	void testSetId() {
 		song.setId("555");
-		assertEquals(song.getId(),"555");
+		assertEquals("555", song.getId());
 	}
 
 	@Test
 	void testGetTitle() {
-		assertEquals(song.getTitle(),"Love Story");
+		assertEquals("Love Story", song.getTitle());
 	}
 
 	@Test
 	void testSetTitle() {
 		song.setTitle("Not Love story");
-		assertEquals(song.getTitle(),"Not Love story");
+		assertEquals("Not Love story", song.getTitle());
 	}
 
 	@Test
 	void testGetArtiste() {
-		assertEquals(song.getArtiste(),"Taylor Swift");
+		assertEquals("Taylor Swift", song.getArtiste());
 	}
 
 	@Test
 	void testSetArtiste() {
 		song.setArtiste("Not Taylor");
-		assertEquals(song.getArtiste(),"Not Taylor");
+		assertEquals("Not Taylor", song.getArtiste());
 	}
 
 	@Test
 	void testGetSongLength() {
-		assertEquals(song.getSongLength(),5.55);
+		assertEquals(5.55, song.getSongLength());
 
 	}
 
@@ -92,18 +92,18 @@ class SongTest {
 	void testSetSongLength() {
 		song.setSongLength(3.33);
 
-		assertEquals(song.getSongLength(),3.33);
+		assertEquals(3.33, song.getSongLength());
 	}
 
 	@Test
 	void testEqualsObject() {
-		Song song3 = new Song("111", "Love Story", "Taylor Swift", 5.55);
+		Song localsong3 = new Song("111", "Love Story", "Taylor Swift", 5.55);
 		Song song4 = new Song("222", "I'm Just A Kid", "Simple Plan", 4.44);
 
-		assertTrue(song.equals(song));
-		assertFalse(song.equals("123"));
-		assertTrue(song.equals(song3));
-		assertFalse(song.equals(song4));
+		assertEquals(song, song);
+		assertNotEquals("123", song);
+		assertEquals(song, localsong3);
+		assertNotEquals(song, song4);
 	}
 
 
